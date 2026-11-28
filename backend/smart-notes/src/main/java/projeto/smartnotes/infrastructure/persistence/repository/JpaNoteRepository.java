@@ -70,4 +70,17 @@ public class JpaNoteRepository implements NoteRepository {
 
         noteEntityRepository.deleteById(id.uuid());
     }
+
+    @Override
+    public Note update(Note newNote) {
+        if (findById(newNote.getNoteId()).isEmpty()) {
+            throw new RuntimeException("Note not found");
+        }
+
+        var entity = NoteEntity.toEntity(newNote);
+
+        var updateEntity = noteEntityRepository.save(entity);
+
+        return updateEntity.toClass();
+    }
 }

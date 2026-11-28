@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import styles from './Notes.module.css'
-import { Trash2 } from 'lucide-react'
+import { Trash2, Pencil } from 'lucide-react'
 import ConfirmModal from '../components/ConfirmModal'
+import EditNoteModal from '../components/EditNoteModal'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -10,6 +11,7 @@ export default function Notes() {
     const [noteToDelete, setNoteToDelete] = useState(null)
     const [noteCategories, setNoteCategories] = useState([])
     const [selectedCategory, setSelectedCategory] = useState(null)
+    const [noteToEdit, setNoteToEdit] = useState(null)
 
     useEffect(() => {
         async function loadNotes() {
@@ -83,6 +85,44 @@ export default function Notes() {
         }
     }
 
+    async function updateNote(updatedNote) {
+        try {
+            const response = await fetch(
+                `${API_URL}/notes`,
+                {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        ...updatedNote,
+                        noteId: noteToEdit.noteId,
+                        createdAt: noteToEdit.createdAt
+                    })
+                }
+            )
+
+            if (!response.ok) {
+                throw new Error('Erro ao atualizar anotação')
+            }
+
+            const updatedData = await response.json()
+
+            setNotes((previousNotes) =>
+                previousNotes.map((note) =>
+                    note.noteId.uuid === noteToEdit.noteId.uuid
+                        ? updatedData
+                        : note
+                )
+            )
+
+            setNoteToEdit(null)
+
+        } catch (error) {
+            console.error(error)
+        }
+    }
+
     function formatCategory(category) {
         const categories = {
             PERSONAL: 'Pessoal',
@@ -148,16 +188,35 @@ export default function Notes() {
                             {note.transcription}
                         </p>
 
-                        <button
-                            className={styles.deleteButton}
-                            onClick={() => setNoteToDelete(note.noteId.uuid)}
-                            title="Excluir anotação"
-                        >
-                            <Trash2 size={18} />
-                        </button>
+                        <div className={styles.actions}>
+                            <button
+                                className={styles.editButton}
+                                onClick={() => setNoteToEdit(note)}
+                                title="Editar anotação"
+                            >
+                                <Pencil size={18} />
+                            </button>
+                            <button
+                                className={styles.deleteButton}
+                                onClick={() => setNoteToDelete(note.noteId.uuid)}
+                                title="Excluir anotação"
+                            >
+                                <Trash2 size={18} />
+                            </button>
+                        </div>
                     </article>
                 ))}
             </section>
+
+            {noteToEdit && (
+                <EditNoteModal
+                    note={noteToEdit}
+                    categories={noteCategories}
+                    onCancel={() => setNoteToEdit(null)}
+                    onSave={updateNote}
+                />
+            )}
+
             {noteToDelete && (
                 <ConfirmModal
                     onConfirm={handleDelete}

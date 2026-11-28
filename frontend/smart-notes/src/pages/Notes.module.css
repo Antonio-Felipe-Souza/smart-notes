@@ -113,14 +113,20 @@
     font-size: 1.15rem;
     margin-bottom: 12px;
     color: var(--ink);
+    position: relative;
 }
 
-
-.deleteButton {
+.actions {
     position: absolute;
     right: 18px;
     bottom: 18px;
 
+    display: flex;
+    gap: 10px;
+}
+
+.deleteButton,
+.editButton {
     width: 36px;
     height: 36px;
 
@@ -144,6 +150,12 @@
     color: var(--accent-ink);
 }
 
+.editButton:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+}
+
 .transcription {
     color: var(--muted);
     font-size: 0.9rem;
@@ -161,3 +173,4 @@
         font-size: 1.6rem;
     }
 }
+

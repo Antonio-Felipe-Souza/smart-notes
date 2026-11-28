@@ -2,11 +2,13 @@ package projeto.smartnotes.domain;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 
 @Getter
 @AllArgsConstructor
+@NoArgsConstructor
 public class Note {
     private ResourceId noteId;
     private String title;
@@ -21,11 +23,6 @@ public class Note {
         this.noteCategory = noteCategory;
         this.transcription = transcription;
         this.createdAt = Instant.now();
-        this.updatedAt = Instant.now();
-    }
-
-    public void updateTranscription(String transcription) {
-        this.transcription = transcription;
         this.updatedAt = Instant.now();
     }
 }

@@ -10,4 +10,5 @@ public interface NoteRepository {
     List<Note> findAllByCategory(NoteCategory noteCategory);
     Optional<Note> findById(ResourceId id);
     void deleteById(ResourceId id);
+    Note update(Note newNote);
 }

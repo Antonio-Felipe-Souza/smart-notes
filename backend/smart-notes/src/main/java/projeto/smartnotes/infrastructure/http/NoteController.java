@@ -12,6 +12,7 @@ import projeto.smartnotes.domain.NoteRepository;
 import projeto.smartnotes.domain.ResourceId;
 
 import java.io.IOException;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -36,11 +37,6 @@ public class NoteController {
         return ResponseEntity.status(HttpStatusCode.valueOf(201)).body(note);
     }
 
-//    @GetMapping
-//    List<Note> listar(){
-//        return noteRepository.findAll();
-//    }
-
     @GetMapping
     public ResponseEntity<List<Note>> findAll(
             @RequestParam(required = false) NoteCategory noteCategory) {
@@ -51,7 +47,8 @@ public class NoteController {
     }
 
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<Void> deleteNote(@PathVariable UUID id){
+    public ResponseEntity<Void> deleteNote(
+            @PathVariable UUID id){
         var resourceId = new ResourceId(id);
 
         var exists = noteRepository.findById(resourceId);
@@ -70,5 +67,23 @@ public class NoteController {
         var categories = noteRepository.findAllCategories();
 
         return ResponseEntity.ok(categories);
+    }
+
+    @PatchMapping()
+    public ResponseEntity<Note> updateNote (
+            @RequestBody Note newNote) {
+
+        var note = new Note(
+                newNote.getNoteId(),
+                newNote.getTitle(),
+                newNote.getNoteCategory(),
+                newNote.getTranscription(),
+                newNote.getCreatedAt(),
+                Instant.now()
+        );
+
+        var updated = noteRepository.update(note);
+
+        return ResponseEntity.ok(updated);
     }
 }
