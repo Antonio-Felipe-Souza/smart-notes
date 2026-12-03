@@ -1,4 +1,4 @@
-package projeto.smartnotes.domain;
+package projeto.smartnotes.domain.note;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

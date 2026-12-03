@@ -1,0 +1,281 @@
+
+/* ---------- página ---------- */
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem 1rem 6rem;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+  font: 700 1.25rem var(--head, system-ui, sans-serif);
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 420px);
+  box-sizing: border-box;
+  padding: clamp(1.5rem, 5vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(18, 48, 44, 0.06);
+}
+
+.title {
+  margin: 0 0 0.4rem;
+  font: 700 clamp(1.5rem, 4vw, 1.75rem) / 1.2 var(--head, system-ui, sans-serif);
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+/* ---------- onda decorativa ---------- */
+
+.wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  height: 96px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.bar {
+  flex: 0 0 6px;
+  height: var(--h);
+  border-radius: 999px 999px 0 0;
+  background: var(--line);
+}
+
+/* ---------- formulário ---------- */
+
+.form {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.input,
+.passwordWrap input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input::placeholder,
+.passwordWrap input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.input:focus,
+.passwordWrap input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* ---------- senha ---------- */
+
+.passwordWrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.passwordWrap input {
+  padding-right: 3rem;
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.toggle:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+/* ---------- mensagens ---------- */
+
+.error {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--rec);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--rec) 8%, var(--surface));
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+/* ---------- botão ---------- */
+
+.submit {
+  margin-top: 0.25rem;
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.submit:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.submit:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+/* ---------- rodapé ---------- */
+
+.switch {
+  margin: 1.5rem 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.switch a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.switch a:hover {
+  text-decoration: underline;
+}
+
+.compact {
+  gap: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.compact .card {
+  padding: 1.5rem;
+}
+
+.compact .subtitle {
+  margin-bottom: 1rem;
+}
+
+.compact .form {
+  gap: 0.7rem;
+}
+
+.compact .switch {
+  margin-top: 1rem;
+}
+
+@media (max-height: 700px) {
+  .compact {
+    gap: 0.6rem;
+  }
+
+  .compact .card {
+    padding: 1.1rem 1.5rem;
+  }
+
+  .compact .title {
+    font-size: 1.4rem;
+  }
+
+  .compact .subtitle {
+    margin-bottom: 0.7rem;
+  }
+
+  .compact .form {
+    gap: 0.55rem;
+  }
+
+  .compact .input,
+  .compact .passwordWrap input {
+    height: 42px;
+  }
+
+  .compact .switch {
+    margin-top: 0.7rem;
+  }
+}

@@ -1,10 +1,10 @@
 package projeto.smartnotes.infrastructure.persistence.repository;
 
 import org.springframework.stereotype.Repository;
-import projeto.smartnotes.domain.Note;
-import projeto.smartnotes.domain.NoteCategory;
-import projeto.smartnotes.domain.NoteRepository;
-import projeto.smartnotes.domain.ResourceId;
+import projeto.smartnotes.domain.note.Note;
+import projeto.smartnotes.domain.note.NoteCategory;
+import projeto.smartnotes.domain.note.NoteRepository;
+import projeto.smartnotes.domain.note.ResourceId;
 import projeto.smartnotes.infrastructure.persistence.entity.NoteEntity;
 
 import java.util.List;

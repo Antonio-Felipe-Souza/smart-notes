@@ -3,8 +3,8 @@ package projeto.smartnotes.application.usecase;
 import org.springframework.ai.audio.transcription.TranscriptionModel;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.stereotype.Service;
-import projeto.smartnotes.domain.Note;
-import projeto.smartnotes.domain.NoteRepository;
+import projeto.smartnotes.domain.note.Note;
+import projeto.smartnotes.domain.note.NoteRepository;
 import projeto.smartnotes.infrastructure.ai.NoteAIService;
 
 @Service

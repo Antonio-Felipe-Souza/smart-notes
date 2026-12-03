@@ -1,11 +1,14 @@
-
 .navbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 0.6rem;
   padding: 1rem clamp(1rem, 4vw, 3rem);
   border-bottom: 1px solid var(--line);
   background: var(--surface);
+}
+
+.navbar img {
+  flex-shrink: 0;
 }
 
 .brand {
@@ -15,6 +18,7 @@
 .navbar nav {
   display: flex;
   gap: 1.25rem;
+  margin-left: auto; /* empurra os links para a direita */
 }
 
 .navbar nav a {
@@ -22,9 +26,35 @@
   color: var(--muted);
   font-weight: 500;
   padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.navbar nav a:hover {
+  color: var(--ink);
+}
+
+.navbar nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 .navbar nav a.active {
   color: var(--ink);
-  border-bottom: 2px solid var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.logoLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
 }

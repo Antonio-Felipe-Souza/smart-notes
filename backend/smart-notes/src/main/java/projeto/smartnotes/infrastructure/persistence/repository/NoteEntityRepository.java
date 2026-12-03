@@ -2,7 +2,7 @@ package projeto.smartnotes.infrastructure.persistence.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import projeto.smartnotes.domain.NoteCategory;
+import projeto.smartnotes.domain.note.NoteCategory;
 import projeto.smartnotes.infrastructure.persistence.entity.NoteEntity;
 
 import java.util.List;

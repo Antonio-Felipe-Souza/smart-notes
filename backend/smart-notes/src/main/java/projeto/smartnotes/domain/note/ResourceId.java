@@ -1,4 +1,4 @@
-package projeto.smartnotes.domain;
+package projeto.smartnotes.domain.note;
 
 import java.util.UUID;
 

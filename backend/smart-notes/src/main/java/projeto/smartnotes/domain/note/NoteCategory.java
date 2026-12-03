@@ -1,4 +1,4 @@
-package projeto.smartnotes.domain;
+package projeto.smartnotes.domain.note;
 
 public enum NoteCategory {
     PERSONAL,

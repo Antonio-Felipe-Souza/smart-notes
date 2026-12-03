@@ -4,9 +4,9 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import projeto.smartnotes.domain.Note;
-import projeto.smartnotes.domain.NoteCategory;
-import projeto.smartnotes.domain.ResourceId;
+import projeto.smartnotes.domain.note.Note;
+import projeto.smartnotes.domain.note.NoteCategory;
+import projeto.smartnotes.domain.note.ResourceId;
 
 import java.time.Instant;
 import java.util.UUID;

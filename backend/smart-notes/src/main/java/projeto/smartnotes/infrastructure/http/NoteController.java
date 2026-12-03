@@ -6,10 +6,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import projeto.smartnotes.application.usecase.TranscribeAndSaveUseCase;
-import projeto.smartnotes.domain.Note;
-import projeto.smartnotes.domain.NoteCategory;
-import projeto.smartnotes.domain.NoteRepository;
-import projeto.smartnotes.domain.ResourceId;
+import projeto.smartnotes.domain.note.Note;
+import projeto.smartnotes.domain.note.NoteCategory;
+import projeto.smartnotes.domain.note.NoteRepository;
+import projeto.smartnotes.domain.note.ResourceId;
 
 import java.io.IOException;
 import java.time.Instant;
