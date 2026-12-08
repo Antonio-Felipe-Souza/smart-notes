@@ -1,6 +1,8 @@
 package projeto.smartnotes.application.usecase;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import projeto.smartnotes.application.dto.CreateUserRequest;
 import projeto.smartnotes.domain.user.User;
 import projeto.smartnotes.domain.user.UserRepository;
@@ -21,7 +23,7 @@ public class RegisterUserUseCase {
     public User execute(CreateUserRequest request) {
 
         if (userRepository.findByEmail(request.email()).isPresent()) {
-            throw new RuntimeException("Email já cadastrado");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email já cadastrado");
         }
 
         var encryptedPassword = passwordEncoder.encode(request.password());

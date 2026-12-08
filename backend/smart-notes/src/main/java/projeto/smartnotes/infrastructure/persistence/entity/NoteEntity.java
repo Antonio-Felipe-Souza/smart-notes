@@ -28,6 +28,8 @@ public class NoteEntity {
     private Instant createdAt;
     private Instant updatedAt;
 
+    private UUID userId;
+
     public static NoteEntity toEntity(Note note){
         return new NoteEntity(
                 note.getNoteId().uuid(),
@@ -35,7 +37,8 @@ public class NoteEntity {
                 note.getNoteCategory(),
                 note.getTranscription(),
                 note.getCreatedAt(),
-                note.getUpdatedAt()
+                note.getUpdatedAt(),
+                note.getUserId().uuid()
         );
     }
 
@@ -46,7 +49,8 @@ public class NoteEntity {
                 this.noteCategory,
                 this.transcription,
                 this.createdAt,
-                this.updatedAt
+                this.updatedAt,
+                new ResourceId(this.userId)
         );
     }
 }

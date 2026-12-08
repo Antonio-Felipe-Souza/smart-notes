@@ -5,6 +5,7 @@ import org.springframework.core.io.ByteArrayResource;
 import org.springframework.stereotype.Service;
 import projeto.smartnotes.domain.note.Note;
 import projeto.smartnotes.domain.note.NoteRepository;
+import projeto.smartnotes.domain.note.ResourceId;
 import projeto.smartnotes.infrastructure.ai.NoteAIService;
 
 @Service
@@ -20,7 +21,7 @@ public class TranscribeAndSaveUseCase {
         this.noteRepository = noteRepository;
     }
 
-    public Note execute(byte[] audio){
+    public Note execute(byte[] audio, ResourceId userId){
         var resource = new ByteArrayResource(audio){
             @Override
             public String getFilename(){
@@ -35,7 +36,8 @@ public class TranscribeAndSaveUseCase {
         var note = new Note(
                 analysis.title(),
                 analysis.noteCategory(),
-                transcription
+                transcription,
+                userId
         );
 
         return noteRepository.save(note);

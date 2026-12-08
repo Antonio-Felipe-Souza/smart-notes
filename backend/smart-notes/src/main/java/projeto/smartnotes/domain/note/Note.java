@@ -17,12 +17,15 @@ public class Note {
     private Instant createdAt;
     private Instant updatedAt;
 
-    public Note(String title, NoteCategory noteCategory, String transcription) {
+    private ResourceId userId;
+
+    public Note(String title, NoteCategory noteCategory, String transcription, ResourceId userId) {
         this.noteId = new ResourceId();
         this.title = title;
         this.noteCategory = noteCategory;
         this.transcription = transcription;
         this.createdAt = Instant.now();
         this.updatedAt = Instant.now();
+        this.userId = userId;
     }
 }

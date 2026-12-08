@@ -3,6 +3,8 @@ package projeto.smartnotes.infrastructure.http;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import projeto.smartnotes.application.usecase.TranscribeAndSaveUseCase;
@@ -30,30 +32,39 @@ public class NoteController {
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Note> transcription(
-            @RequestParam("file") MultipartFile file) throws IOException {
+            @RequestParam("file") MultipartFile file,
+            @AuthenticationPrincipal Jwt jwt) throws IOException {
 
-        var note = transcribeAndSaveUseCase.execute(file.getBytes());
+        var userId = new ResourceId(UUID.fromString(jwt.getSubject()));
+        var note = transcribeAndSaveUseCase.execute(file.getBytes(), userId);
 
         return ResponseEntity.status(HttpStatusCode.valueOf(201)).body(note);
     }
 
     @GetMapping
     public ResponseEntity<List<Note>> findAll(
-            @RequestParam(required = false) NoteCategory noteCategory) {
+            @RequestParam(required = false) NoteCategory noteCategory,
+            @AuthenticationPrincipal Jwt jwt) {
 
-        var notes = noteCategory == null ? noteRepository.findAll() : noteRepository.findAllByCategory(noteCategory);
+        var userId = new ResourceId(UUID.fromString(jwt.getSubject()));
+        var notes = noteCategory == null
+                ? noteRepository.findAll(userId)
+                : noteRepository.findAllByCategory(noteCategory, userId);
 
         return ResponseEntity.ok(notes);
     }
 
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<Void> deleteNote(
-            @PathVariable UUID id){
+            @PathVariable UUID id,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        var userId = new ResourceId(UUID.fromString(jwt.getSubject()));
         var resourceId = new ResourceId(id);
+        var existing = noteRepository.findById(resourceId)
+                .filter(n -> userId.equals(n.getUserId()));
 
-        var exists = noteRepository.findById(resourceId);
-
-        if (exists.isEmpty()) {
+        if (existing.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
@@ -63,15 +74,26 @@ public class NoteController {
     }
 
     @GetMapping("/categories")
-    public ResponseEntity<List<NoteCategory>> findAllCategories(){
-        var categories = noteRepository.findAllCategories();
+    public ResponseEntity<List<NoteCategory>> findAllCategories(
+            @AuthenticationPrincipal Jwt jwt) {
 
-        return ResponseEntity.ok(categories);
+        var userId = new ResourceId(UUID.fromString(jwt.getSubject()));
+
+        return ResponseEntity.ok(noteRepository.findAllCategories(userId));
     }
 
     @PatchMapping()
     public ResponseEntity<Note> updateNote (
-            @RequestBody Note newNote) {
+            @RequestBody Note newNote,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        var userId = new ResourceId(UUID.fromString(jwt.getSubject()));
+        var existing = noteRepository.findById(newNote.getNoteId())
+                .filter(n -> userId.equals(n.getUserId()));
+
+        if (existing.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
 
         var note = new Note(
                 newNote.getNoteId(),
@@ -79,11 +101,10 @@ public class NoteController {
                 newNote.getNoteCategory(),
                 newNote.getTranscription(),
                 newNote.getCreatedAt(),
-                Instant.now()
+                Instant.now(),
+                userId
         );
 
-        var updated = noteRepository.update(note);
-
-        return ResponseEntity.ok(updated);
+        return ResponseEntity.ok(noteRepository.update(note));
     }
 }

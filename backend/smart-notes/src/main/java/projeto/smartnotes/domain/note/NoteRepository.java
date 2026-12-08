@@ -5,9 +5,9 @@ import java.util.Optional;
 
 public interface NoteRepository {
     Note save(Note note);
-    List<Note> findAll();
-    List<NoteCategory>findAllCategories();
-    List<Note> findAllByCategory(NoteCategory noteCategory);
+    List<Note> findAll(ResourceId userId);
+    List<NoteCategory> findAllCategories(ResourceId userId);
+    List<Note> findAllByCategory(NoteCategory noteCategory, ResourceId userId);
     Optional<Note> findById(ResourceId id);
     void deleteById(ResourceId id);
     Note update(Note newNote);

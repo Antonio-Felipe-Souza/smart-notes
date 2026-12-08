@@ -6,6 +6,24 @@ import EditNoteModal from '../components/EditNoteModal'
 
 const API_URL = import.meta.env.VITE_API_URL
 
+async function authFetch(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            ...options.headers,
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+    })
+
+    if (response.status === 401) {
+        localStorage.removeItem('token')
+        localStorage.removeItem('user')
+        window.location.assign('/login')
+    }
+
+    return response
+}
+
 export default function Notes() {
     const [notes, setNotes] = useState([])
     const [noteToDelete, setNoteToDelete] = useState(null)
@@ -20,7 +38,7 @@ export default function Notes() {
                     ? `${API_URL}/notes?noteCategory=${selectedCategory}`
                     : `${API_URL}/notes`
 
-                const response = await fetch(url)
+                const response = await authFetch(url)
 
                 if (!response.ok) {
                     throw new Error('Erro ao buscar anotações')
@@ -45,7 +63,7 @@ export default function Notes() {
     useEffect(() => {
         async function loadCategories() {
             try {
-                const response = await fetch(`${API_URL}/notes/categories`)
+                const response = await authFetch(`${API_URL}/notes/categories`)
 
                 if (!response.ok) {
                     throw new Error('Erro ao buscar categorias')
@@ -64,7 +82,7 @@ export default function Notes() {
 
     async function handleDelete() {
         try {
-            const response = await fetch(
+            const response = await authFetch(
                 `${API_URL}/notes/delete/${noteToDelete}`,
                 { method: 'DELETE' }
             )
@@ -87,7 +105,7 @@ export default function Notes() {
 
     async function updateNote(updatedNote) {
         try {
-            const response = await fetch(
+            const response = await authFetch(
                 `${API_URL}/notes`,
                 {
                     method: 'PATCH',

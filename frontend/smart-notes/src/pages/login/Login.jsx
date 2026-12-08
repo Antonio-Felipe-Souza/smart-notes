@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import AuthLayout, { PasswordField } from "./AuthLayout";
 import styles from "./Auth.module.css";
 
-const LOGIN_ENDPOINT = "ENDPOINT AQUI";
+const LOGIN_ENDPOINT = `${import.meta.env.VITE_API_URL}/user/login`;
 
 export default function Login() {
   const navigate = useNavigate();
@@ -21,7 +21,7 @@ export default function Login() {
       const res = await fetch(LOGIN_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, senha }),
+        body: JSON.stringify({ email, password: senha }),
       });
 
       if (res.status === 401) {
@@ -30,9 +30,10 @@ export default function Login() {
       }
       if (!res.ok) throw new Error();
 
-      // const data = await res.json();
-      // TODO: guarde o token/sessão conforme o seu backend
-      navigate("/anotacoes");
+      const data = await res.json();
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+      navigate("/");
     } catch {
       setError("Não foi possível entrar agora. Verifique sua conexão e tente de novo.");
     } finally {

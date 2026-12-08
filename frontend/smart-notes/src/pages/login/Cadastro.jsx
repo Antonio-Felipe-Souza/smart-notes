@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import AuthLayout, { PasswordField } from "./AuthLayout";
 import styles from "./Auth.module.css";
 
-const CADASTRO_ENDPOINT = "ENDPOINT AQUI";
+const CADASTRO_ENDPOINT = `${import.meta.env.VITE_API_URL}/user`;
 
 export default function Cadastro() {
   const navigate = useNavigate();
@@ -30,7 +30,7 @@ export default function Cadastro() {
       const res = await fetch(CADASTRO_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nome, email, senha }),
+        body: JSON.stringify({ name: nome, email, password: senha }),
       });
 
       if (res.status === 409) {

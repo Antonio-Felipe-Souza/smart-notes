@@ -27,32 +27,24 @@ public class JpaNoteRepository implements NoteRepository {
     }
 
     @Override
-    public List<Note> findAll() {
-        var listOfEntities = noteEntityRepository.findAll();
-
-        var listOfClasses = listOfEntities
+    public List<Note> findAll(ResourceId userId) {
+        return noteEntityRepository.findAllByUserId(userId.uuid())
                 .stream()
-                .map(entity -> entity.toClass())
+                .map(NoteEntity::toClass)
                 .toList();
-
-        return listOfClasses;
     }
 
     @Override
-    public List<NoteCategory> findAllCategories() {
-        return noteEntityRepository.findDistinctCategories();
+    public List<NoteCategory> findAllCategories(ResourceId userId) {
+        return noteEntityRepository.findDistinctCategories(userId.uuid());
     }
 
     @Override
-    public List<Note> findAllByCategory(NoteCategory noteCategory) {
-        var entitiesByCategory = noteEntityRepository.findAllByNoteCategory(noteCategory);
-
-        var classByCategory = entitiesByCategory
+    public List<Note> findAllByCategory(NoteCategory noteCategory, ResourceId userId) {
+        return noteEntityRepository.findAllByNoteCategoryAndUserId(noteCategory, userId.uuid())
                 .stream()
-                .map(entity -> entity.toClass())
+                .map(NoteEntity::toClass)
                 .toList();
-
-        return classByCategory;
     }
 
     @Override
